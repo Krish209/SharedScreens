@@ -233,7 +233,7 @@ export default function Dashboard({ initial, who, names, dbOk }: { initial: Item
     if (ok) { setItems((p) => p.map((x) => (x.id === id ? d : x))); setEditing(false); } else alert(d.error);
   }
   async function remove(id: string) {
-    if (!confirm("Remove this from the ledger?")) return;
+    if (!confirm("Remove this from the list?")) return;
     await call(`/api/items/${id}`, { method: "DELETE" });
     setItems((p) => p.filter((x) => x.id !== id));
     closeDetail();
@@ -340,7 +340,7 @@ export default function Dashboard({ initial, who, names, dbOk }: { initial: Item
         )}
         {items.length === 0 && (
           <div className="mt-10 rounded-3xl border border-dashed border-white/20 p-8 text-center">
-            <p className="font-display text-2xl font-bold">Your ledger is empty</p>
+            <p className="font-display text-2xl font-bold">Your list is empty</p>
             <p className="mx-auto mt-2 max-w-md text-white/60">Load the movies you already watched and the ones you plan to watch, or use Search to add your own.</p>
             <button onClick={seed} disabled={busy} className="mt-5 rounded-xl bg-marigold px-6 py-3 font-semibold text-ink hover:brightness-110 disabled:opacity-60">
               {busy ? "Importing, this takes a few seconds…" : "Import our starter list"}

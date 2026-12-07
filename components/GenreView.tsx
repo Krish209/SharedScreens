@@ -51,9 +51,9 @@ export default function GenreView({ name, kind, setKind, have, onBack, onOpen, o
           const inList = have.has(`${r.mediaType}-${r.tmdbId}`);
           return (
             <PosterCard key={`${r.mediaType}-${r.tmdbId}`} poster={r.poster} title={r.title} year={r.year} score={r.score} onClick={() => onOpen(r)}>
-              {inList
+              {/* {inList
                 ? <p className="py-1.5 text-center text-sm text-mint">In your list</p>
-                : <button onClick={() => onAdd(r)} className="flex items-center justify-center gap-1.5 rounded-lg border border-white/20 py-1.5 text-sm transition hover:bg-white/10"><Heart className="size-4" />Add to watchlist</button>}
+                : <button onClick={() => onAdd(r)} className="flex items-center justify-center gap-1.5 rounded-lg border border-white/20 py-1.5 text-sm transition hover:bg-white/10"><Heart className="size-4" />Add to watchlist</button>} */}
             </PosterCard>
           );
         })}
