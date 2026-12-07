@@ -16,7 +16,7 @@ type Lists = Record<ListKey, Result[] | null>;
 type Shuffle = SurpriseKind | null;
 
 const TABS: [Tab, string][] = [["home", "Home"], ["movie", "Movies"], ["tv", "TV Shows"], ["anime", "Anime"]];
-const NOUN: Record<Tab, string> = { home: "", movie: " movies", tv: " TV shows", anime: " anime" };
+const NOUN: Record<Tab, string> = { home: "", movie: " Movies", tv: " TV Shows", anime: " Anime" };
 const JSON_H = { "Content-Type": "application/json" };
 const GRID = "grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6";
 const IDLE_MS = 30 * 60 * 1000; // sign out after 30 minutes without activity
@@ -352,9 +352,13 @@ export default function Dashboard({ initial, who, names, dbOk }: { initial: Item
           <GenreView name={genre} kind={gKind} setKind={setGKind} have={have} onBack={() => setGenre(null)} onOpen={openResult} onAdd={(r) => add(r, "watchlist")} />
         ) : (
           <>
-            {home && items.length > 0 && <Stats items={items} who={who} names={names} />}
+          {/* // The Stats component is conditionally rendered based on the `home` tab, the presence of items, and the `showRatings` state. If all conditions are met, it displays statistics about watched items and ratings. */}
+            {/* {home && items.length > 0 && <Stats items={items} who={who} names={names} />} */}
+            {home && items.length > 0 && showRatings && (
+                <Stats items={items} who={who} names={names} />
+            )}
 
-            <Section title="Up next" count={watchlist.length}>
+            <Section title="Watchlist" count={watchlist.length}>
               {watchlist.length ? (
                 <div className={GRID}>
                   {watchlist.map((m) => (
@@ -364,7 +368,7 @@ export default function Dashboard({ initial, who, names, dbOk }: { initial: Item
               ) : <p className="text-white/55">Nothing queued. Tap the heart on a suggestion below, or use Discover → Surprise me.</p>}
             </Section>
 
-            <Section title="Already watched" count={watched.length}>
+            <Section title="Already Watched" count={watched.length}>
               {watched.length ? (
                 <>
                   <div className={GRID}>
